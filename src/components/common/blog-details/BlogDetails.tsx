@@ -99,12 +99,8 @@ export default function BlogDetails({ blog }: BlogDetailsProps) {
         <div className="border-y py-5">
           <BlogActions
             blogId={blog.id}
-            initialLikes={blog.reactions.filter(
-              (reaction) => reaction.type === "LIKE",
-            ).length}
-            initialDislikes={blog.reactions.filter(
-              (reaction) => reaction.type === "DISLIKE",
-            ).length}
+            initialLikes={blog.reactions.likes}
+            initialDislikes={blog.reactions.dislikes}
           />
         </div>
 

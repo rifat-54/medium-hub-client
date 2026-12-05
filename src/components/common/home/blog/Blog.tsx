@@ -23,8 +23,8 @@ export default function BlogsPost() {
         <BlogCard
           key={blog.id}
           blog={blog}
-          initialLikes={0}
-          initialDislikes={0}
+          initialLikes={blog.reactions.likes}
+          initialDislikes={blog.reactions.dislikes}
         />
       ))}
     </div>

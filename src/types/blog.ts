@@ -25,5 +25,8 @@ export interface Blog {
   updatedAt: string
   category: BlogCategory
   author: BlogAuthor
-  reactions: unknown[]
+  reactions: {
+    likes: number
+    dislikes: number
+  }
 }

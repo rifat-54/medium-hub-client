@@ -12,6 +12,7 @@ import {
 
 import { Blog } from "@/types/blog"
 import { Button } from "@/components/ui/button"
+import { reactToBlog } from "@/services/blog/reaction.action"
 
 interface BlogCardProps {
   blog: Blog
@@ -33,7 +34,18 @@ export default function BlogCard({
   const [likes, setLikes] = useState(initialLikes)
   const [dislikes, setDislikes] = useState(initialDislikes)
 
-  const handleReaction = (type: "LIKE" | "DISLIKE") => {
+  const handleReaction = async (blogId: string, type: "LIKE" | "DISLIKE") => {
+
+    const data=await reactToBlog({ blogId, reaction: type }).then((response) => {
+        console.log("Reaction response:", response)
+      if (!response.success) {
+        console.log("Failed to react to blog:", response.message)
+        return
+      }
+
+    console.log("Reaction successful:", response.data)
+    })
+
     const previousReaction = reaction
 
     if (previousReaction === type) {
@@ -123,7 +135,7 @@ export default function BlogCard({
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => handleReaction("LIKE")}
+              onClick={() => handleReaction(blog.id, "LIKE")}
               className={reaction === "LIKE" ? "text-primary" : ""}
               aria-label="Like blog"
             >
@@ -138,7 +150,7 @@ export default function BlogCard({
             <Button
               variant="ghost"
               size="sm"
-              onClick={() => handleReaction("DISLIKE")}
+              onClick={() => handleReaction(blog.id, "DISLIKE")}
               className={reaction === "DISLIKE" ? "text-destructive" : ""}
               aria-label="Dislike blog"
             >
