@@ -6,9 +6,14 @@ import { cookies } from "next/headers";
 export async function reactToBlog(
 data: { blogId: string; reaction: "LIKE" | "DISLIKE" }
 ) {
+  const cookieStore = cookies()
 
-    const sessionToken = cookieUtils.getCookie("better-auth.session_token")
-    const accessToken = cookieUtils.getCookie("access_token")
+    const sessionToken =await cookieUtils.getCookie("better-auth.session_token")
+    const accessToken =await cookieUtils.getCookie("access_token")
+
+    console.log("Session Token:", sessionToken)
+    console.log("Access Token:", accessToken)
+
   try {
     const response = await fetch(
       `${process.env.BACKEND_URL}/reaction`,
@@ -16,8 +21,9 @@ data: { blogId: string; reaction: "LIKE" | "DISLIKE" }
         method: "POST",
         headers: {
           "Content-Type": "application/json",
-         ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
-         ...(sessionToken ? { "better-auth.session_token": `${sessionToken}` } : {}),
+          Cookie:(await cookieStore).toString()
+        //  ...(accessToken ? { Authorization: `Bearer ${accessToken}` } : {}),
+        //  ...(sessionToken ? { "better-auth.session_token": `${sessionToken}` } : {}),
         },
         body: JSON.stringify(data),
       }
