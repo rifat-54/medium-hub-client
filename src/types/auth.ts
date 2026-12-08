@@ -12,3 +12,10 @@ export interface ActionResponse<T = null> {
     password?: string[];
   };
 }
+
+
+export interface User {
+  userId: string;
+  email: string;
+  name: string;
+}

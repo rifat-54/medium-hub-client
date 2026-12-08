@@ -25,8 +25,35 @@ export interface Blog {
   updatedAt: string
   category: BlogCategory
   author: BlogAuthor
-  reactions: {
+  reactionsCount: {
     likes: number
     dislikes: number
   }
+  reactions: {
+    userId: string
+    type: "LIKE" | "DISLIKE"
+  }[]
+}
+
+export type BlogStatus = "DRAFT" | "PUBLISHED";
+
+export interface CreateBlogPayload {
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImage: string | null;
+  status: BlogStatus;
+  isFeatured: boolean;
+  categoryId: string | null;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+}
+
+export interface ApiResponse<T> {
+  success: boolean;
+  message: string;
+  data: T;
 }

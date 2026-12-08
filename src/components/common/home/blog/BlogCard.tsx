@@ -3,19 +3,16 @@
 import Image from "next/image"
 import Link from "next/link"
 import { useState } from "react"
-import {
-  ThumbsDown,
-  ThumbsUp,
-  MessageCircle,
-  ArrowUpRight,
-} from "lucide-react"
+import { ThumbsDown, ThumbsUp, MessageCircle, ArrowUpRight } from "lucide-react"
 
 import { Blog } from "@/types/blog"
 import { Button } from "@/components/ui/button"
 import { reactToBlog } from "@/services/blog/reaction.action"
+import { User } from "@/types/auth"
 
 interface BlogCardProps {
   blog: Blog
+  user: User | null
   initialLikes?: number
   initialDislikes?: number
   userReaction?: "LIKE" | "DISLIKE" | null
@@ -24,6 +21,7 @@ interface BlogCardProps {
 
 export default function BlogCard({
   blog,
+  user,
   initialLikes = 0,
   initialDislikes = 0,
   userReaction = null,
@@ -35,48 +33,61 @@ export default function BlogCard({
   const [dislikes, setDislikes] = useState(initialDislikes)
 
   const handleReaction = async (blogId: string, type: "LIKE" | "DISLIKE") => {
+    try {
+      // 1. Call the API
+      const response = await reactToBlog({
+        blogId,
+        type,
+      })
 
-    const data=await reactToBlog({ blogId, reaction: type }).then((response) => {
-        console.log("Reaction response:", response)
+      // 2. Check API response
       if (!response.success) {
-        console.log("Failed to react to blog:", response.message)
+        console.log("Failed to react:", response.message)
         return
       }
 
-    console.log("Reaction successful:", response.data)
-    })
+      // 3. Update UI only after API success
+      const previousReaction = reaction
 
-    const previousReaction = reaction
+      // User clicked the same reaction
+      if (previousReaction === type) {
+        setReaction(null)
 
-    if (previousReaction === type) {
-      setReaction(null)
+        if (type === "LIKE") {
+          setLikes((prev) => prev - 1)
+        } else {
+          setDislikes((prev) => prev - 1)
+        }
 
-      if (type === "LIKE") setLikes((prev) => prev - 1)
-      else setDislikes((prev) => prev - 1)
+        return
+      }
 
-      return
+      // Remove previous reaction count
+      if (previousReaction === "LIKE") {
+        setLikes((prev) => prev - 1)
+      }
+
+      if (previousReaction === "DISLIKE") {
+        setDislikes((prev) => prev - 1)
+      }
+
+      // Add new reaction count
+      if (type === "LIKE") {
+        setLikes((prev) => prev + 1)
+      } else {
+        setDislikes((prev) => prev + 1)
+      }
+
+      setReaction(type)
+
+      onReaction?.(blogId, type)
+    } catch (error) {
+      console.error("Reaction error:", error)
     }
-
-    if (previousReaction === "LIKE") {
-      setLikes((prev) => prev - 1)
-    }
-
-    if (previousReaction === "DISLIKE") {
-      setDislikes((prev) => prev - 1)
-    }
-
-    if (type === "LIKE") {
-      setLikes((prev) => prev + 1)
-    } else {
-      setDislikes((prev) => prev + 1)
-    }
-
-    setReaction(type)
-    onReaction?.(blog.id, type)
   }
 
   const formattedDate = new Date(
-    blog.publishedAt || blog.createdAt,
+    blog.publishedAt || blog.createdAt
   ).toLocaleDateString("en-US", {
     year: "numeric",
     month: "short",
@@ -95,7 +106,7 @@ export default function BlogCard({
             className="object-cover transition-transform duration-500 group-hover:scale-105"
           />
 
-          <span className="absolute left-3 top-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium capitalize backdrop-blur">
+          <span className="absolute top-3 left-3 rounded-full bg-background/90 px-3 py-1 text-xs font-medium capitalize backdrop-blur">
             {blog.category.name}
           </span>
         </div>

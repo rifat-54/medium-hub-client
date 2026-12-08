@@ -4,6 +4,7 @@ import { useState } from "react"
 import { MessageCircle, ThumbsDown, ThumbsUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
+import { reactToBlog } from "@/services/blog/reaction.action"
 
 interface BlogActionsProps {
   blogId: string
@@ -23,7 +24,24 @@ export default function BlogActions({
   const [likes, setLikes] = useState(initialLikes)
   const [dislikes, setDislikes] = useState(initialDislikes)
 
-  const handleReaction = (type: "LIKE" | "DISLIKE") => {
+  const handleReaction = async (type: "LIKE" | "DISLIKE") => {
+
+
+          // 1. Call the API
+          const response = await reactToBlog({
+            blogId,
+            type,
+          })
+    
+          // 2. Check API response
+          if (!response.success) {
+            console.log("Failed to react:", response.message)
+            return
+          }
+    
+
+
+
     if (reaction === type) {
       setReaction(null)
 

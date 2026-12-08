@@ -1,4 +1,6 @@
 "use server"
+import { CreateBlogPayload, Category } from "@/types/blog";
+import { cookies } from "next/headers";
 
 export async function getAllBlogs() {
   try {
@@ -45,4 +47,48 @@ export async function getBlogBySlug(slug: string) {
       message: "Failed to fetch blog",
     }
   }
+}
+
+
+
+const API_URL = process.env.BACKEND_URL;
+
+export async function createBlog(data: CreateBlogPayload) {
+  const cookieStore = cookies()
+  const response = await fetch(`${API_URL}/blog/create`, {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json",
+      Cookie: (await cookieStore).toString(),
+    },
+    body: JSON.stringify(data),
+  });
+
+  const result = await response.json();
+
+  console.log("result: > ",result)
+
+  if (!response.ok) {
+      return {
+        success: false,
+        message: result.message || "Failed to react to blog",
+      }
+  }
+
+  return result;
+}
+
+export async function getCategories(): Promise<Category[]> {
+  const response = await fetch(`${API_URL}/category`, {
+    credentials: "include",
+    cache: "no-store",
+  });
+
+  const result = await response.json();
+
+  if (!response.ok) {
+    throw new Error(result.message || "Failed to fetch categories");
+  }
+
+  return result.data;
 }

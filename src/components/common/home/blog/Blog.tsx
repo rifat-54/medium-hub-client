@@ -2,29 +2,38 @@
 import { Blog } from "@/types/blog"
 import BlogCard from "./BlogCard"
 import { getAllBlogs } from "@/services/blog/blog.action"
+import { getUser } from "@/services/auth/user.service";
 
 interface BlogsPageProps {
   blogs: Blog[]
 }
 
-const blogs: Blog[] = await getAllBlogs().then((response) => {
-  if (response.success) {
-    return response.data || []
-  }
-  return []
-})
 
-console.log(blogs)
 
-export default function BlogsPost() {
+export default async function BlogsPost() {
+
+ const response = await getAllBlogs();
+
+  const blogs: Blog[] = response.success
+    ? response.data || []
+    : [];
+
+console.log("All Blogs:", blogs)
+
+const user=await getUser()
+
+console.log("user",user)
+
+
   return (
     <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
       {blogs.map((blog) => (
         <BlogCard
           key={blog.id}
           blog={blog}
-          initialLikes={blog.reactions.likes}
-          initialDislikes={blog.reactions.dislikes}
+          user={user}
+          initialLikes={blog.reactionsCount.likes}
+          initialDislikes={blog.reactionsCount.dislikes}
         />
       ))}
     </div>

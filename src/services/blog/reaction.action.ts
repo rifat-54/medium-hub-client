@@ -4,7 +4,7 @@ import { cookieUtils } from "@/lib/utils/cookieUtils";
 import { cookies } from "next/headers";
 
 export async function reactToBlog(
-data: { blogId: string; reaction: "LIKE" | "DISLIKE" }
+data: { blogId: string; type: "LIKE" | "DISLIKE" }
 ) {
   const cookieStore = cookies()
 
