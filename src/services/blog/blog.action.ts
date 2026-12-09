@@ -1,5 +1,5 @@
 "use server"
-import { CreateBlogPayload, Category } from "@/types/blog";
+import type { CreateBlogPayload, Category } from "@/types/blog"
 import { cookies } from "next/headers";
 
 export async function getAllBlogs() {
@@ -91,4 +91,40 @@ export async function getCategories(): Promise<Category[]> {
   }
 
   return result.data;
+}
+
+
+export async function getMyBlogs() {
+  try {
+    const cookieStore = await cookies()
+
+    const response = await fetch(`${API_URL}/blog/my-blogs`, {
+      method: "GET",
+      headers: {
+        Cookie: cookieStore.toString(),
+      },
+      cache: "no-store",
+    })
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: result.message || "Failed to fetch your blogs.",
+        data: [],
+      }
+    }
+
+    return result
+
+  } catch (error) {
+    console.error("Get My Blogs Error:", error)
+
+    return {
+      success: false,
+      message: "Something went wrong while fetching your blogs.",
+      data: [],
+    }
+  }
 }

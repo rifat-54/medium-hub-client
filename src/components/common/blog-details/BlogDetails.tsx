@@ -7,10 +7,11 @@ import BlogActions from "./BlogActions"
 
 
 interface BlogDetailsProps {
-  blog: Blog
+  blog: Blog,
+  previouslink?: string,
 }
 
-export default function BlogDetails({ blog }: BlogDetailsProps) {
+export default function BlogDetails({ blog, previouslink }: BlogDetailsProps) {
   const formattedDate = new Date(
     blog.publishedAt || blog.createdAt,
   ).toLocaleDateString("en-US", {
@@ -24,7 +25,7 @@ export default function BlogDetails({ blog }: BlogDetailsProps) {
       <article className="mx-auto max-w-4xl px-4 py-10 sm:px-6 md:py-16 lg:px-8">
         {/* Back Button */}
         <Link
-          href="/"
+          href={previouslink || "/"}
           className="mb-8 inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
         >
           <ArrowLeft size={16} />
