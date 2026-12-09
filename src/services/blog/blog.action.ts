@@ -1,5 +1,5 @@
 "use server"
-import type { CreateBlogPayload, Category } from "@/types/blog"
+import type { CreateBlogPayload, Category, Blog } from "@/types/blog"
 import { cookies } from "next/headers";
 
 export async function getAllBlogs() {
@@ -125,6 +125,74 @@ export async function getMyBlogs() {
       success: false,
       message: "Something went wrong while fetching your blogs.",
       data: [],
+    }
+  }
+}
+
+
+export async function getMyBlogById(id: string) {
+  try {
+        const response = await fetch(`${process.env.BACKEND_URL}/blog/id/${id}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    })
+    const blog = await response.json()
+
+    return {
+      success: true,
+      data: blog.data,
+    }
+  } catch (error) {
+    console.error("Get Blog Error:", error)
+
+    return {
+      success: false,
+      message: "Failed to fetch blog",
+      data: null,
+    }
+  }
+}
+
+
+export async function updateBlog(
+  id: string,
+  payload: Partial<CreateBlogPayload>
+) {
+  try {
+    const cookieStore = await cookies()
+
+    const response = await fetch(
+      `${API_URL}/blog/update/${id}`,
+      {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          Cookie: cookieStore.toString(),
+        },
+        body: JSON.stringify(payload),
+        cache: "no-store",
+      }
+    )
+
+    const result = await response.json()
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: result.message || "Failed to update blog",
+      }
+    }
+
+    return result
+  } catch (error) {
+    console.error("Update Blog Error:", error)
+
+    return {
+      success: false,
+      message: "Something went wrong while updating the blog",
     }
   }
 }

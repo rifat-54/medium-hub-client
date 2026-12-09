@@ -47,6 +47,16 @@ export interface CreateBlogPayload {
   categoryId: string | null;
 }
 
+export interface UpdateBlogPayload {
+  title: string;
+  excerpt: string;
+  content: string;
+  coverImage: string | null;
+  status: BlogStatus;
+  isFeatured: boolean;
+  categoryId: string | null;
+}
+
 export interface Category {
   id: string;
   name: string;
