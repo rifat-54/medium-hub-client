@@ -9,6 +9,7 @@ import { Blog } from "@/types/blog"
 import { Button } from "@/components/ui/button"
 import { reactToBlog } from "@/services/blog/reaction.action"
 import { User } from "@/types/auth"
+import BookmarkButton from "@/components/shared/BookmarkButton"
 
 interface BlogCardProps {
   blog: Blog
@@ -171,6 +172,10 @@ export default function BlogCard({
               />
               {dislikes}
             </Button>
+
+              {/* Bookmark */}
+  <BookmarkButton blogId={blog.id} />
+
 
             {/* Future Comments */}
             <Button

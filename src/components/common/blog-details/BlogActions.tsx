@@ -5,6 +5,7 @@ import { MessageCircle, ThumbsDown, ThumbsUp } from "lucide-react"
 
 import { Button } from "@/components/ui/button"
 import { reactToBlog } from "@/services/blog/reaction.action"
+import BookmarkButton from "@/components/shared/BookmarkButton"
 
 interface BlogActionsProps {
   blogId: string
@@ -17,30 +18,23 @@ export default function BlogActions({
   initialLikes,
   initialDislikes,
 }: BlogActionsProps) {
-  const [reaction, setReaction] = useState<
-    "LIKE" | "DISLIKE" | null
-  >(null)
+  const [reaction, setReaction] = useState<"LIKE" | "DISLIKE" | null>(null)
 
   const [likes, setLikes] = useState(initialLikes)
   const [dislikes, setDislikes] = useState(initialDislikes)
 
   const handleReaction = async (type: "LIKE" | "DISLIKE") => {
+    // 1. Call the API
+    const response = await reactToBlog({
+      blogId,
+      type,
+    })
 
-
-          // 1. Call the API
-          const response = await reactToBlog({
-            blogId,
-            type,
-          })
-    
-          // 2. Check API response
-          if (!response.success) {
-            console.log("Failed to react:", response.message)
-            return
-          }
-    
-
-
+    // 2. Check API response
+    if (!response.success) {
+      console.log("Failed to react:", response.message)
+      return
+    }
 
     if (reaction === type) {
       setReaction(null)
@@ -92,9 +86,7 @@ export default function BlogActions({
           size="sm"
           onClick={() => handleReaction("DISLIKE")}
           className={
-            reaction === "DISLIKE"
-              ? "border-destructive text-destructive"
-              : ""
+            reaction === "DISLIKE" ? "border-destructive text-destructive" : ""
           }
         >
           <ThumbsDown
@@ -103,6 +95,9 @@ export default function BlogActions({
           />
           {dislikes}
         </Button>
+
+        {/* Bookmark */}
+        <BookmarkButton blogId={blogId} />
 
         <Button variant="ghost" size="sm" disabled>
           <MessageCircle size={16} />

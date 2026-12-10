@@ -11,6 +11,7 @@ import {
   Users,
   X,
   BookOpen,
+  Bookmark,
 } from "lucide-react"
 
 interface DashboardSidebarProps {
@@ -36,9 +37,9 @@ const userLinks = [
     icon: FileText,
   },
   {
-    title: "My Reactions",
-    href: "/dashboard/my-reactions",
-    icon: Heart,
+    title: "Bookmarks",
+    href: "/dashboard/bookmark",
+    icon: Bookmark,
   },
 ]
 
@@ -50,17 +51,17 @@ const adminLinks = [
   },
   {
     title: "All Blogs",
-    href: "/dashboard/blogs",
+    href: "/admin/dashboard/all-blogs",
     icon: FileText,
   },
   {
     title: "All Categories",
-    href: "/dashboard/categories",
+    href: "/admin/dashboard/categories",
     icon: Folder,
   },
   {
     title: "All Users",
-    href: "/dashboard/users",
+    href: "/admin/dashboard/users",
     icon: Users,
   },
 ]
