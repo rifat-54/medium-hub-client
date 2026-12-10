@@ -66,6 +66,8 @@ export interface UpdateBlogPayload {
 export interface Category {
   id: string;
   name: string;
+  slug?: string | undefined;
+  description?: string | null;
 }
 
 export interface ApiResponse<T> {

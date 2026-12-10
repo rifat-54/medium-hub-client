@@ -61,7 +61,7 @@ const adminLinks = [
   },
   {
     title: "All Users",
-    href: "/admin/dashboard/users",
+    href: "/admin/dashboard/all-users",
     icon: Users,
   },
 ]
