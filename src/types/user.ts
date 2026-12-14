@@ -21,3 +21,16 @@ export interface UserApiResponse {
   message: string;
   data: User[];
 }
+
+// src/types/auth.ts
+
+import type { JwtPayload } from "jsonwebtoken";
+
+export interface AuthUser extends JwtPayload {
+  userId: string;
+  role: "USER" | "ADMIN";
+  name: string;
+  email: string;
+  image: string | null;
+  emailVerified: boolean;
+}

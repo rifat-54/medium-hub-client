@@ -2,8 +2,9 @@
 
 import { cookieUtils } from "@/lib/utils/cookieUtils"
 import { decodeToken } from "@/lib/utils/tokenUtils"
+import { AuthUser } from "@/types/user"
 
-export const getUser = async () => {
+export const getCurrentUser = async ():Promise<AuthUser | null>  => {
   const accessToken =await cookieUtils.getCookie("access_token")
   console.log("Access Token:", accessToken)
   if (!accessToken) {
@@ -14,5 +15,5 @@ export const getUser = async () => {
   const user = await decodeToken(accessToken)
   console.log("Decoded User:", user)
 
-  return user
+  return user as AuthUser
 }

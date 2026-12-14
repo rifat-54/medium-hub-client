@@ -17,11 +17,11 @@ import { toast } from "sonner"
 import { Blog, BlogStatus } from "@/types/blog"
 
 import { updateBlogStatus } from "@/services/blog/blog.action"
+import Link from "next/link"
 
 interface AllBlogsProps {
   blogs: Blog[]
 }
-
 
 const statuses: BlogStatus[] = [
   "DRAFT",
@@ -64,19 +64,14 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
     (blog) => blog.status === "PUBLISHED"
   ).length
 
-  const draftCount = blogs.filter(
-    (blog) => blog.status === "DRAFT"
-  ).length
+  const draftCount = blogs.filter((blog) => blog.status === "DRAFT").length
 
   const rejectedCount = blogs.filter(
     (blog) => blog.status === "REJECTED"
   ).length
 
   // Change status
-  const handleStatusChange = (
-    blogId: string,
-    currentStatus: BlogStatus
-  ) => {
+  const handleStatusChange = (blogId: string, currentStatus: BlogStatus) => {
     const newStatus = selectedStatuses[blogId]
 
     if (!newStatus || newStatus === currentStatus) {
@@ -98,7 +93,6 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
         toast.success("Blog status updated successfully!")
 
         router.refresh()
-
       } catch (error) {
         console.error("Update Status Error:", error)
         toast.error("Something went wrong")
@@ -110,7 +104,6 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
 
   return (
     <div className="space-y-7">
-
       {/* Header */}
       <div>
         <h1 className="text-2xl font-bold tracking-tight md:text-3xl">
@@ -124,7 +117,6 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
 
       {/* Statistics */}
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
-
         <StatCard
           title="Total Blogs"
           value={blogs.length}
@@ -148,17 +140,14 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
           value={rejectedCount}
           icon={<Folder size={22} />}
         />
-
       </div>
 
       {/* Search and Filters */}
-      <div className="flex flex-col gap-4 rounded-xl border bg-white p-4 dark:bg-zinc-900 sm:flex-row">
-
+      <div className="flex flex-col gap-4 rounded-xl border bg-white p-4 sm:flex-row dark:bg-zinc-900">
         <div className="relative flex-1">
-
           <Search
             size={18}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           />
 
           <input
@@ -166,22 +155,20 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Search by title, author or category..."
-            className="w-full rounded-lg border bg-transparent py-3 pl-10 pr-4 text-sm outline-none focus:border-blue-500"
+            className="w-full rounded-lg border bg-transparent py-3 pr-4 pl-10 text-sm outline-none focus:border-blue-500"
           />
-
         </div>
 
         <div className="relative sm:w-52">
-
           <Filter
             size={17}
-            className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
+            className="absolute top-1/2 left-3 -translate-y-1/2 text-muted-foreground"
           />
 
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="w-full appearance-none rounded-lg border bg-transparent py-3 pl-10 pr-4 text-sm outline-none focus:border-blue-500"
+            className="w-full appearance-none rounded-lg border bg-transparent py-3 pr-4 pl-10 text-sm outline-none focus:border-blue-500"
           >
             <option value="ALL">All Statuses</option>
 
@@ -190,20 +177,14 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
                 {status}
               </option>
             ))}
-
           </select>
-
         </div>
-
       </div>
 
       {/* Table */}
       <div className="overflow-hidden rounded-xl border bg-white shadow-sm dark:bg-zinc-900">
-
         <div className="flex items-center justify-between border-b p-5 dark:border-zinc-800">
-          <h2 className="font-semibold">
-            Blog Management
-          </h2>
+          <h2 className="font-semibold">Blog Management</h2>
 
           <span className="text-sm text-muted-foreground">
             {filteredBlogs.length} blogs
@@ -211,30 +192,19 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
         </div>
 
         {filteredBlogs.length === 0 ? (
-
           <div className="py-16 text-center">
-            <FileText
-              size={40}
-              className="mx-auto text-muted-foreground"
-            />
+            <FileText size={40} className="mx-auto text-muted-foreground" />
 
-            <h3 className="mt-4 font-semibold">
-              No blogs found
-            </h3>
+            <h3 className="mt-4 font-semibold">No blogs found</h3>
 
             <p className="mt-2 text-sm text-muted-foreground">
               Try changing your search or filter.
             </p>
           </div>
-
         ) : (
-
           <div className="overflow-x-auto">
-
             <table className="w-full min-w-[1050px] text-left">
-
               <thead className="border-b bg-gray-50 dark:bg-zinc-800/70">
-
                 <tr>
                   {[
                     "Blog",
@@ -242,28 +212,25 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
                     "Category",
                     "Status",
                     "Created At",
+                    "View",
                     "Actions",
                   ].map((heading) => (
                     <th
                       key={heading}
-                      className="px-5 py-4 text-xs font-semibold uppercase tracking-wider text-muted-foreground"
+                      className="px-5 py-4 text-xs font-semibold tracking-wider text-muted-foreground uppercase"
                     >
                       {heading}
                     </th>
                   ))}
                 </tr>
-
               </thead>
 
               <tbody className="divide-y dark:divide-zinc-800">
-
                 {filteredBlogs.map((blog) => (
-
                   <tr
                     key={blog.id}
                     className="transition hover:bg-gray-50 dark:hover:bg-zinc-800/50"
                   >
-
                     {/* Blog */}
                     <td className="px-5 py-5">
                       <div className="max-w-xs">
@@ -287,7 +254,7 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
 
                     {/* Category */}
                     <td className="px-5 py-5">
-                      <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium capitalize text-blue-700 dark:bg-blue-950 dark:text-blue-300">
+                      <span className="rounded-full bg-blue-50 px-3 py-1.5 text-xs font-medium text-blue-700 capitalize dark:bg-blue-950 dark:text-blue-300">
                         {blog.category.name}
                       </span>
                     </td>
@@ -302,30 +269,33 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
                       <div className="flex items-center gap-2 text-sm text-muted-foreground">
                         <CalendarDays size={15} />
 
-                        {new Date(blog.createdAt).toLocaleDateString(
-                          "en-US",
-                          {
-                            day: "numeric",
-                            month: "short",
-                            year: "numeric",
-                          }
-                        )}
+                        {new Date(blog.createdAt).toLocaleDateString("en-US", {
+                          day: "numeric",
+                          month: "short",
+                          year: "numeric",
+                        })}
                       </div>
+                    </td>
+                    {/* View */}
+                    <td className="px-5 py-5">
+                      <Link
+                        href={`/admin/dashboard/all-blogs/${blog.slug}`}
+                        className="flex items-center gap-2 rounded-lg px-3 py-2 text-xs font-medium text-blue-600 hover:bg-blue-100 dark:text-blue-400 dark:hover:bg-blue-900"
+                      >
+                        <Eye size={14} />
+                        View
+                      </Link>
                     </td>
 
                     {/* Actions */}
                     <td className="px-5 py-5">
-
                       <div className="flex items-center gap-2">
-
                         {/* View Details */}
                         {/* <BlogDetailsDialog blog={blog} /> */}
 
                         {/* Change Status */}
                         <select
-                          value={
-                            selectedStatuses[blog.id] ?? blog.status
-                          }
+                          value={selectedStatuses[blog.id] ?? blog.status}
                           onChange={(e) =>
                             setSelectedStatuses((prev) => ({
                               ...prev,
@@ -360,29 +330,18 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
                             "Update"
                           )}
                         </button>
-
                       </div>
-
                     </td>
-
                   </tr>
-
                 ))}
-
               </tbody>
-
             </table>
-
           </div>
-
         )}
-
       </div>
-
     </div>
   )
 }
-
 
 // Statistics Card
 function StatCard({
@@ -396,25 +355,18 @@ function StatCard({
 }) {
   return (
     <div className="flex items-center justify-between rounded-xl border bg-white p-5 shadow-sm dark:bg-zinc-900">
-
       <div>
-        <p className="text-sm text-muted-foreground">
-          {title}
-        </p>
+        <p className="text-sm text-muted-foreground">{title}</p>
 
-        <h3 className="mt-2 text-2xl font-bold">
-          {value}
-        </h3>
+        <h3 className="mt-2 text-2xl font-bold">{value}</h3>
       </div>
 
       <div className="rounded-xl bg-blue-50 p-3 text-blue-600 dark:bg-blue-950">
         {icon}
       </div>
-
     </div>
   )
 }
-
 
 // Status Badge
 function StatusBadge({ status }: { status: BlogStatus }) {
@@ -424,7 +376,7 @@ function StatusBadge({ status }: { status: BlogStatus }) {
     ARCHIVED: "bg-blue-100 text-blue-700",
     REJECTED: "bg-red-100 text-red-700",
     BANNED: "bg-gray-200 text-gray-700",
-  };
+  }
 
   return (
     <span
@@ -432,5 +384,5 @@ function StatusBadge({ status }: { status: BlogStatus }) {
     >
       {status}
     </span>
-  );
+  )
 }

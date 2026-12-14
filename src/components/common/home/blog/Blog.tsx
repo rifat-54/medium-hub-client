@@ -2,7 +2,7 @@
 import { Blog } from "@/types/blog"
 import BlogCard from "./BlogCard"
 import { getAllBlogs } from "@/services/blog/blog.action"
-import { getUser } from "@/services/auth/user.service";
+import {getCurrentUser } from "@/services/auth/user.service";
 
 interface BlogsPageProps {
   blogs: Blog[]
@@ -20,7 +20,7 @@ export default async function BlogsPost() {
 
 console.log("All Blogs:", blogs)
 
-const user=await getUser()
+const user=await getCurrentUser()
 
 console.log("user",user)
 

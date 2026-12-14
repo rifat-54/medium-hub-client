@@ -24,6 +24,7 @@ import { User, UserStatus } from "@/types/user";
 
 import { updateUserStatus } from "@/services/user/user.action";
 
+
 interface AllUsersProps {
   users: User[];
 }
@@ -241,7 +242,7 @@ export default function AllUsers({ users }: AllUsersProps) {
                     "Email Verification",
                     "Status",
                     "Joined",
-                    "Actions",
+                    "Actions"
                   ].map((heading) => (
                     <th
                       key={heading}
@@ -334,7 +335,7 @@ export default function AllUsers({ users }: AllUsersProps) {
                           }
                         )}
                       </div>
-                    </td>
+                    </td>  
 
                     {/* Actions */}
                     <td className="px-5 py-5">
