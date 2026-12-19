@@ -1,4 +1,5 @@
 import Navbar from "@/components/common/layout/navbar";
+import NavbarWrapper from "@/components/common/layout/NavbarWrapper";
 
 export default function CommonLayout({
   children,
@@ -7,7 +8,7 @@ export default function CommonLayout({
 }>) {
   return (
     <>
-    <Navbar/>
+    <NavbarWrapper/>
       {children}
     </>
   );

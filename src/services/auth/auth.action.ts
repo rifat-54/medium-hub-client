@@ -70,3 +70,49 @@ export async function loginAction(payload: {
     };
   }
 }
+
+
+
+
+import { cookies } from "next/headers";
+
+export const logoutAction = async () => {
+  try {
+    const cookieStore = await cookies();
+
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/api/v1/auth/logout`,
+      {
+        method: "POST",
+        headers: {
+          Cookie: cookieStore.toString(),
+        },
+        cache: "no-store",
+      }
+    );
+
+    if (!response.ok) {
+      return {
+        success: false,
+        message: "Logout failed",
+      };
+    }
+
+    // Clear authentication cookies
+    cookieStore.delete("better-auth.session_token");
+    cookieStore.delete("__Secure-better-auth.session_token");
+    cookieStore.delete("access_token");
+
+    return {
+      success: true,
+      message: "Logged out successfully",
+    };
+  } catch (error) {
+    console.error("Logout error:", error);
+
+    return {
+      success: false,
+      message: "Something went wrong",
+    };
+  }
+};
