@@ -81,7 +81,7 @@ export const logoutAction = async () => {
     const cookieStore = await cookies();
 
     const response = await fetch(
-      `${process.env.BACKEND_URL}/api/v1/auth/logout`,
+      `${process.env.BACKEND_URL}/auth/logout`,
       {
         method: "POST",
         headers: {
@@ -102,6 +102,7 @@ export const logoutAction = async () => {
     cookieStore.delete("better-auth.session_token");
     cookieStore.delete("__Secure-better-auth.session_token");
     cookieStore.delete("access_token");
+    cookieStore.delete("refresh_token");
 
     return {
       success: true,

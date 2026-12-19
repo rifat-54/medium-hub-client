@@ -18,7 +18,7 @@ export default async function BlogsPost() {
     ? response.data || []
     : [];
 
-console.log("All Blogs:", blogs)
+// console.log("All Blogs:", blogs)
 
 const user=await getCurrentUser()
 

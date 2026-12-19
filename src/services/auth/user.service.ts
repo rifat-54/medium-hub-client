@@ -52,8 +52,8 @@ export async function getMe() {
 
     return {
       success: false,
-      message: "Failed to fetch user",
-      data: [],
+      message: "Error: Failed to fetch user",
+      data: null,
     };
   }
 }

@@ -14,8 +14,11 @@ const LogoutButton = () => {
     startTransition(async () => {
       const result = await logoutAction()
 
+
+console.log("success fully logout",result)
+
       if (result.success) {
-        router.replace("/login")
+        // router.replace("/login")
         router.refresh()
       }
     })

@@ -43,6 +43,8 @@ export default function Navbar({ user }: NavbarProps) {
     return pathname.startsWith(href)
   }
 
+  // const isUserExits=
+
   const closeMenu = () => setIsMenuOpen(false)
 
 
