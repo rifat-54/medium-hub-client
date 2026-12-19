@@ -1,5 +1,5 @@
 import DashboardShell from "@/components/dashboard/dashboard-shell"
-import { getCurrentUser } from "@/services/auth/user.service"
+import { getCurrentUser, getMe } from "@/services/auth/user.service"
 
 import { redirect } from "next/navigation"
 
@@ -10,7 +10,8 @@ export default async function DashboardLayout({
 }: {
   children: React.ReactNode
 }) {
-  const user= await getCurrentUser()
+  // const user= await getCurrentUser()
+  const user= await getMe()
 
   console.log("Current User:", user)
 
@@ -28,7 +29,7 @@ export default async function DashboardLayout({
   const role = user.role as "USER" | "ADMIN"
 
   return (
-    <DashboardShell role={role}>
+    <DashboardShell user={user}>
       {children}
     </DashboardShell>
   )

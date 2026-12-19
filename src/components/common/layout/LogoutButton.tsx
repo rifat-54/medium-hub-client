@@ -4,6 +4,7 @@ import { useTransition } from "react"
 import { useRouter } from "next/navigation"
 import { LogOut } from "lucide-react"
 import { logoutAction } from "@/services/auth/auth.action"
+import { toast } from "sonner"
 
 
 const LogoutButton = () => {
@@ -19,6 +20,7 @@ console.log("success fully logout",result)
 
       if (result.success) {
         // router.replace("/login")
+        toast.success("Logout User!")
         router.refresh()
       }
     })

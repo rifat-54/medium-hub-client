@@ -7,7 +7,7 @@ export default async function AllBlogsPage() {
 
   const blogs = response.success ? response.data ?? [] : []
 
-  console.log("All Blogs:", blogs)
+  // console.log("All Blogs:", blogs)
 
   return <AllBlogs blogs={blogs} />
 }

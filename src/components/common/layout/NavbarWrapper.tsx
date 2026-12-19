@@ -8,7 +8,7 @@ const NavbarWrapper = async () => {
 
   console.log("login user: ",user)
 
-  return <Navbar user={user.data} />;
+  return <Navbar user={user} />;
 };
 
 export default NavbarWrapper;

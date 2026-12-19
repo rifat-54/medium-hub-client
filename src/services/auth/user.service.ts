@@ -46,14 +46,10 @@ export async function getMe() {
       throw new Error(result.message || "Failed to fetch user");
     }
 
-    return result;
+    return result.data;
   } catch (error) {
-    console.error("Get All Users Error:", error);
+    // console.error("Get All Users Error:", error);
 
-    return {
-      success: false,
-      message: "Error: Failed to fetch user",
-      data: null,
-    };
+    return null;
   }
 }

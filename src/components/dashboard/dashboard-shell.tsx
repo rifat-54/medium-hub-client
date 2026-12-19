@@ -3,15 +3,17 @@
 import { ReactNode, useState } from "react"
 import DashboardSidebar from "./dashboard-sidebar"
 import DashboardHeader from "./dashboard-header"
+import { User } from "@/types/user"
 
 interface DashboardShellProps {
   children: ReactNode
-  role: "USER" | "ADMIN"
+  user:User
+  
 }
 
 export default function DashboardShell({
   children,
-  role,
+  user
 }: DashboardShellProps) {
   const [open, setOpen] = useState(false)
 
@@ -19,7 +21,7 @@ export default function DashboardShell({
     <div className="min-h-screen bg-gray-50 dark:bg-zinc-950">
 
       <DashboardSidebar
-        role={role}
+        user={user}
         open={open}
         setOpen={setOpen}
       />
