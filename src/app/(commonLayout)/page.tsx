@@ -1,9 +1,14 @@
 import BlogsPost from "@/components/common/home/blog/Blog";
 import Hero from "@/components/common/home/Hero";
+import PlatformStats from "@/components/common/home/PlatformStats";
+import { getHomeStats } from "@/services/stats/publicStats";
 
 
 
-export default function HomePage() {
+export default async function HomePage() {
+
+  const response=await getHomeStats()
+
   return (
     <main className="min-h-screen bg-background">
       <Hero/>
@@ -28,6 +33,9 @@ export default function HomePage() {
 
         <BlogsPost/>
       </section>
+
+      <PlatformStats stats={response.data} />
+
     </main>
   )
 }

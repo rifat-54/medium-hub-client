@@ -119,7 +119,7 @@ export default function DashboardSidebar({
       >
         {/* Logo */}
         <div className="flex h-20 items-center justify-between border-b px-6 dark:border-zinc-800">
-          <Link href="/dashboard" className="flex items-center gap-2">
+          <Link href="/" className="flex items-center gap-2">
             <div className="rounded-lg bg-blue-600 p-2 text-white">
               <BookOpen size={22} />
             </div>
@@ -198,7 +198,7 @@ export default function DashboardSidebar({
 
           {/* View Profile Button */}
           <Link
-            href="/dashboard/profile"
+            href="/profile"
             onClick={() => setOpen(false)}
             className="mt-2 flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-medium text-gray-600 transition-colors hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600 dark:border-zinc-800 dark:text-gray-300 dark:hover:border-blue-900 dark:hover:bg-blue-950/30 dark:hover:text-blue-400"
           >
