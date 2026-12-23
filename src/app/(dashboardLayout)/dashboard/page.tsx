@@ -1,3 +1,5 @@
+export const dynamic = "force-dynamic";
+
 import UserStats from "@/components/dashboard/user/stats/UserStats";
 import { getDashboardStats } from "@/services/stats/Stats";
 
@@ -6,6 +8,8 @@ const DashboardPage = async () => {
   const response = await getDashboardStats();
 
   const stats = response.data;
+
+  console.log("status: ",response)
 
   return (
     <div className="space-y-8 p-6">

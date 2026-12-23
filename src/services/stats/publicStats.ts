@@ -4,20 +4,18 @@
 
 const API_URL = process.env.BACKEND_URL;
 
-async function getHeaders() {
-
-  return {
-    "Content-Type": "application/json",
-  };
-}
 
 export const getHomeStats=async()=>{
 
     try {
     const response = await fetch(`${API_URL}/user/getpublicstats`, {
       method: "GET",
-      headers:await getHeaders(),
-      cache: "no-store",
+      headers:{
+         "Content-Type": "application/json",
+      },
+    next:{
+        revalidate:60
+    }
     });
 
     const result = await response.json();
@@ -28,7 +26,7 @@ export const getHomeStats=async()=>{
 
     return result;
   } catch (error) {
-    console.error("Fetch home status Error:", error);
+    console.error("Fetch home stats Error:", error);
 
     return {
       success: false,

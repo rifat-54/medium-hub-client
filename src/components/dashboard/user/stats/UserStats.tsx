@@ -21,25 +21,25 @@ const UserStats = ({ stats }: Props) => {
       items: [
         {
           label: "Total Blogs",
-          value: stats.blogs.total,
+          value: stats?.blogs?.total,
           icon: BookOpen,
           color: "text-blue-600 bg-blue-100",
         },
         {
           label: "Published",
-          value: stats.blogs.published,
+          value: stats?.blogs?.published,
           icon: FileText,
           color: "text-green-600 bg-green-100",
         },
         {
           label: "Drafts",
-          value: stats.blogs.draft,
+          value: stats?.blogs?.draft,
           icon: FileText,
           color: "text-yellow-600 bg-yellow-100",
         },
         {
           label: "Archived",
-          value: stats.blogs.archived,
+          value: stats?.blogs?.archived,
           icon: Archive,
           color: "text-gray-600 bg-gray-100",
         },
@@ -50,13 +50,13 @@ const UserStats = ({ stats }: Props) => {
       items: [
         {
           label: "Likes Received",
-          value: stats.engagement.totalLikes,
+          value: stats?.engagement?.totalLikes,
           icon: Heart,
           color: "text-pink-600 bg-pink-100",
         },
         {
           label: "Comments Received",
-          value: stats.engagement.totalCommentsReceived,
+          value: stats?.engagement?.totalCommentsReceived,
           icon: MessageCircle,
           color: "text-purple-600 bg-purple-100",
         },
@@ -67,13 +67,13 @@ const UserStats = ({ stats }: Props) => {
       items: [
         {
           label: "Comments Made",
-          value: stats.activity.totalCommentsMade,
+          value: stats?.activity?.totalCommentsMade,
           icon: MessageCircle,
           color: "text-indigo-600 bg-indigo-100",
         },
         {
           label: "Bookmarks",
-          value: stats.activity.totalBookmarks,
+          value: stats?.activity?.totalBookmarks,
           icon: Bookmark,
           color: "text-orange-600 bg-orange-100",
         },

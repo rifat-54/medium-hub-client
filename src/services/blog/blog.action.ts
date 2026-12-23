@@ -9,7 +9,9 @@ export async function getAllBlogs() {
       headers: {
         "Content-Type": "application/json",
       },
-      cache: "no-store",
+     next:{
+      revalidate:60
+     }
     })
     const blogs = await response.json()
     return {
@@ -32,7 +34,9 @@ export async function getFeaturedBlogs() {
       headers: {
         "Content-Type": "application/json",
       },
-      cache: "no-store",
+      next:{
+        revalidate:60
+      }
     })
     const blogs = await response.json()
     return {

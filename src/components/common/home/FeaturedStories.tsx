@@ -193,7 +193,7 @@ const SmallFeaturedCard = ({ blog }: { blog: FeaturedBlog }) => {
 };
 
 const FeaturedStories = ({ blogs }: FeaturedStoriesProps) => {
-  if (!blogs.length) return null;
+  if (!blogs?.length) return null;
 
   const featuredBlogs = blogs.slice(0, 3);
   const [mainBlog, ...otherBlogs] = featuredBlogs;
@@ -238,7 +238,7 @@ const FeaturedStories = ({ blogs }: FeaturedStoriesProps) => {
         </div>
 
         {/* Two Articles: Balanced Layout */}
-        {otherBlogs.length === 1 && (
+        {otherBlogs?.length === 1 && (
           <div className="grid grid-cols-1 gap-6 md:grid-cols-2">
             <FeaturedCard blog={mainBlog} main />
 
@@ -247,7 +247,7 @@ const FeaturedStories = ({ blogs }: FeaturedStoriesProps) => {
         )}
 
         {/* Three Articles: Editorial Layout */}
-        {otherBlogs.length >= 2 && (
+        {otherBlogs?.length >= 2 && (
           <div className="grid grid-cols-1 items-stretch gap-6 lg:grid-cols-5">
 
             {/* Main Article */}
@@ -267,7 +267,7 @@ const FeaturedStories = ({ blogs }: FeaturedStoriesProps) => {
         )}
 
         {/* Single Article */}
-        {otherBlogs.length === 0 && (
+        {otherBlogs?.length === 0 && (
           <div className="mx-auto max-w-3xl">
             <FeaturedCard blog={mainBlog} main />
           </div>

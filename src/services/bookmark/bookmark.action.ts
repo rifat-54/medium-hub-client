@@ -13,7 +13,9 @@ export async function getMyBookmarks() {
       headers: {
         Cookie: cookieStore.toString(),
       },
-      cache: "no-store",
+      next:{
+        revalidate:60
+      }
     })
 
     const result = await response.json()

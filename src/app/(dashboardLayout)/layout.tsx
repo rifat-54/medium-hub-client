@@ -1,5 +1,6 @@
+export const dynamic = "force-dynamic";
 import DashboardShell from "@/components/dashboard/dashboard-shell"
-import { getCurrentUser, getMe } from "@/services/auth/user.service"
+import { getMe } from "@/services/auth/user.service"
 
 import { redirect } from "next/navigation"
 
@@ -26,7 +27,7 @@ export default async function DashboardLayout({
      redirect("/login")
   }
 
-  const role = user.role as "USER" | "ADMIN"
+  const role = user?.role as "USER" | "ADMIN"
 
   return (
     <DashboardShell user={user}>

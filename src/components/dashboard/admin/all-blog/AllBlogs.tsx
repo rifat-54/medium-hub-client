@@ -119,7 +119,7 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
           title="Total Blogs"
-          value={blogs.length}
+          value={blogs?.length}
           icon={<FileText size={22} />}
         />
 
@@ -187,11 +187,11 @@ export default function AllBlogs({ blogs }: AllBlogsProps) {
           <h2 className="font-semibold">Blog Management</h2>
 
           <span className="text-sm text-muted-foreground">
-            {filteredBlogs.length} blogs
+            {filteredBlogs?.length} blogs
           </span>
         </div>
 
-        {filteredBlogs.length === 0 ? (
+        {filteredBlogs?.length === 0 ? (
           <div className="py-16 text-center">
             <FileText size={40} className="mx-auto text-muted-foreground" />
 

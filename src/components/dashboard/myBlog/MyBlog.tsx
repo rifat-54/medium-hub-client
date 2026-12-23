@@ -57,7 +57,7 @@ export default function MyBlogs({ blogs }: MyBlogsProps) {
 
         <StatCard
           title="Total Blogs"
-          value={blogs.length}
+          value={blogs?.length}
           icon={<FileText size={22} />}
         />
 
@@ -83,11 +83,11 @@ export default function MyBlogs({ blogs }: MyBlogsProps) {
           </h2>
 
           <span className="text-sm text-muted-foreground">
-            {blogs.length} posts
+            {blogs?.length} posts
           </span>
         </div>
 
-        {blogs.length === 0 ? (
+        {blogs?.length === 0 ? (
           <div className="flex flex-col items-center justify-center rounded-xl border border-dashed py-16 text-center">
             <FileText size={45} className="text-muted-foreground" />
 

@@ -25,7 +25,9 @@ export async function getAllCategories() {
   try {
     const response = await fetch(`${API_URL}/category`, {
       headers: await getHeaders(),
-      cache: "no-store",
+      next:{
+        revalidate:60
+      }
     });
 
     const result = await response.json();
