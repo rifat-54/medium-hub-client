@@ -25,6 +25,29 @@ export async function getAllBlogs() {
   }
 }
 
+export async function getFeaturedBlogs() {
+  try {
+    const response = await fetch(`${process.env.BACKEND_URL}/blog/freture-blog`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      cache: "no-store",
+    })
+    const blogs = await response.json()
+    return {
+      success: true,
+      data: blogs.data,
+    }
+  } catch (error) {
+    console.error("Error fetching feature blogs:", error)
+    return {
+      success: false,
+      message: "Failed to fetch freatue blogs",
+    }
+  }
+}
+
 export async function getBlogBySlug(slug: string) {
   try {
     const response = await fetch(`${process.env.BACKEND_URL}/blog/id/${slug}`, {

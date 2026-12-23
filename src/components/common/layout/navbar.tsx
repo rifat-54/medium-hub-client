@@ -28,6 +28,7 @@ const navLinks = [
   { name: "Home", href: "/" },
   { name: "Explore", href: "/blogs" },
   { name: "Categories", href: "/categories" },
+  { name: "About Us", href: "/about" },
 ]
 
 type NavbarProps = {

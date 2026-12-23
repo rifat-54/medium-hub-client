@@ -1,3 +1,4 @@
+import Footer from "@/components/common/layout/Footer";
 import Navbar from "@/components/common/layout/navbar";
 import NavbarWrapper from "@/components/common/layout/NavbarWrapper";
 
@@ -10,6 +11,7 @@ export default function CommonLayout({
     <>
     <NavbarWrapper/>
       {children}
+      <Footer/>
     </>
   );
 }
