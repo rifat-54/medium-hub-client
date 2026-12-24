@@ -171,8 +171,8 @@ Medium Hub aims to provide a platform where people can:
 Full Stack Web Developer
 
 - GitHub: https://github.com/rifat-54
-- Portfolio: https://portfollio-rifat-54.web.app/
-- LinkedIn: https://www.linkedin.com/in/md-mashur-rahaman-rifat-28a61640b/
+- Portfolio: https://rifat-dev-portfolio.vercel.app
+- LinkedIn: https://www.linkedin.com/in/md-mashur-rahaman-rifat-28a61640b
 
 ## 📄 License
 
