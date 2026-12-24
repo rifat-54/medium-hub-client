@@ -9,6 +9,7 @@ export interface BlogAuthor {
   id: string;
   name: string;
   email: string;
+  image:string
 }
 
 // Blog status must be a string union, not an interface.
@@ -41,6 +42,18 @@ export interface Blog {
     userId: string;
     type: "LIKE" | "DISLIKE";
   }[];
+}
+
+export interface BlogPagination {
+    total: number;
+    page: number;
+    limit: number;
+    totalPages: number;
+}
+
+export interface PaginatedBlogs {
+    data: Blog[];
+    meta: BlogPagination;
 }
 
 export interface CreateBlogPayload {

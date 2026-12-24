@@ -6,12 +6,20 @@ interface BlogDetailsPageProps {
   params: Promise<{
     slug: string;
   }>;
+  searchParams:Promise<{
+    callbackUrl?:string
+  }>
 }
 
 export default async function BlogDetailsPage({
   params,
+  searchParams
 }: BlogDetailsPageProps) {
   const { slug } = await params;
+
+  const {callbackUrl}=await searchParams
+
+  console.log("callback url: ",callbackUrl)
 
   const response = await getBlogBySlug(slug)
 
@@ -22,5 +30,5 @@ export default async function BlogDetailsPage({
 //     notFound()
 //   }
 
-  return <BlogDetails blog={response.data} previouslink={"/admin/dashboard/all-blogs"} />
+  return <BlogDetails blog={response.data} previouslink={ callbackUrl ||"/admin/dashboard/all-blogs"} />
 }

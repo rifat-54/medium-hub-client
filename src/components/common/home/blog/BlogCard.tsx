@@ -13,7 +13,8 @@ import BookmarkButton from "@/components/shared/BookmarkButton"
 
 interface BlogCardProps {
   blog: Blog
-  user: User | null
+  user?: User | null
+  callbackUrl?:string | undefined,
   initialLikes?: number
   initialDislikes?: number
   userReaction?: "LIKE" | "DISLIKE" | null
@@ -22,7 +23,7 @@ interface BlogCardProps {
 
 export default function BlogCard({
   blog,
-  user,
+  callbackUrl,
   initialLikes = 0,
   initialDislikes = 0,
   userReaction = null,
@@ -133,7 +134,7 @@ export default function BlogCard({
 
         {/* Read More */}
         <Link
-          href={`/blog/${blog.slug}`}
+          href={`/blog/${blog.slug}?callbackUrl=${callbackUrl ?encodeURIComponent(callbackUrl):""}`}
           className="inline-flex items-center gap-2 text-sm font-medium text-primary hover:underline"
         >
           Read More

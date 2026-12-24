@@ -15,7 +15,7 @@ export default async function BlogsPost() {
  const response = await getAllBlogs();
 
   const blogs: Blog[] = response.success
-    ? response.data || []
+    ? response?.data?.data || []
     : [];
 
 // console.log("All Blogs:", blogs)

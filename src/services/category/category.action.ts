@@ -48,6 +48,58 @@ export async function getAllCategories() {
   }
 }
 
+
+import { Category } from "@/types/category";
+
+interface CategoryResponse {
+    success: boolean;
+    message?: string;
+    data: Category[];
+}
+
+export const getAllCategoryWithSearchFeature = async (
+    search = ""
+): Promise<CategoryResponse> => {
+
+    try {
+        const params = new URLSearchParams();
+
+        if (search.trim()) {
+            params.append("search", search.trim());
+        }
+
+        const response = await fetch(
+            `${process.env.BACKEND_URL}/category/all?${params.toString()}`,
+            {
+                method: "GET",
+                headers: {
+                    "Content-Type": "application/json",
+                },
+                next: {
+                    revalidate: 60,
+                },
+            }
+        );
+
+        if (!response.ok) {
+            throw new Error("Failed to fetch categories");
+        }
+
+        const result: CategoryResponse = await response.json();
+
+        return result;
+
+    } catch (error) {
+        console.error("Category fetching error:", error);
+
+        return {
+            success: false,
+            data: [],
+            message: "Failed to fetch categories",
+        };
+    }
+};
+
 // Create category
 export async function createCategory(payload: CategoryPayload) {
   try {

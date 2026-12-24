@@ -26,7 +26,7 @@ import AuthButtons from "./navbar/AuthButtons"
 
 const navLinks = [
   { name: "Home", href: "/" },
-  { name: "Explore", href: "/blogs" },
+  { name: "Explore", href: "/explore" },
   { name: "Categories", href: "/categories" },
   { name: "About Us", href: "/about" },
 ]

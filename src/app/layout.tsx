@@ -4,6 +4,7 @@ import "./globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import { cn } from "../lib/utils";
 import { Toaster } from "sonner";
+import QueryProvider from "@/providers/Query-provider";
 
 const inter = Inter({subsets:['latin'],variable:'--font-sans'})
 
@@ -24,10 +25,14 @@ export default function RootLayout({
       className={cn("antialiased", fontMono.variable, "font-sans", inter.variable)}
     >
       <body>
+        <QueryProvider>
+
+        
         <ThemeProvider>
           {children}
            <Toaster position="top-right" richColors />
         </ThemeProvider>
+        </QueryProvider>
       </body>
     </html>
   )

@@ -1,27 +1,77 @@
 "use server"
-import type { CreateBlogPayload, Category, Blog, BlogStatus } from "@/types/blog"
-import { cookies } from "next/headers";
+import type {
+  CreateBlogPayload,
+  Category,
+  Blog,
+  BlogStatus,
+  PaginatedBlogs,
+} from "@/types/blog"
+import { cookies } from "next/headers"
 
-export async function getAllBlogs() {
+interface GetBlogsParams {
+  search?: string | undefined
+  page?: number
+  limit?: number
+  categorySlug?: string | undefined
+}
+
+interface ApiResponse<T> {
+  success: boolean
+  message: string
+  data: T
+}
+
+export async function getAllBlogs({
+  search = "",
+  page = 1,
+  limit = 9,
+  categorySlug,
+}: GetBlogsParams = {}) {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/blog`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-     next:{
-      revalidate:60
-     }
+    const params = new URLSearchParams({
+      page: String(page),
+      limit: String(limit),
     })
-    const blogs = await response.json()
+
+    if (search.trim()) {
+      params.append("search", search.trim())
+    }
+
+    if (categorySlug) {
+      params.append("categorySlug", categorySlug)
+    }
+
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/blog?${params.toString()}`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        next: {
+          revalidate: 60,
+        },
+      }
+    )
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch blogs")
+    }
+
+    const blogs: ApiResponse<PaginatedBlogs> = await response.json()
+
+    console.log("all blogs :> ", blogs)
+
     return {
       success: true,
       data: blogs.data,
     }
   } catch (error) {
     console.error("Error fetching blogs:", error)
+
     return {
       success: false,
+      data: null,
       message: "Failed to fetch blogs",
     }
   }
@@ -29,15 +79,18 @@ export async function getAllBlogs() {
 
 export async function getFeaturedBlogs() {
   try {
-    const response = await fetch(`${process.env.BACKEND_URL}/blog/freture-blog`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      next:{
-        revalidate:60
+    const response = await fetch(
+      `${process.env.BACKEND_URL}/blog/freture-blog`,
+      {
+        method: "GET",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        next: {
+          revalidate: 60,
+        },
       }
-    })
+    )
     const blogs = await response.json()
     return {
       success: true,
@@ -76,9 +129,7 @@ export async function getBlogBySlug(slug: string) {
   }
 }
 
-
-
-const API_URL = process.env.BACKEND_URL;
+const API_URL = process.env.BACKEND_URL
 
 export async function createBlog(data: CreateBlogPayload) {
   const cookieStore = cookies()
@@ -89,37 +140,36 @@ export async function createBlog(data: CreateBlogPayload) {
       Cookie: (await cookieStore).toString(),
     },
     body: JSON.stringify(data),
-  });
+  })
 
-  const result = await response.json();
+  const result = await response.json()
 
-  console.log("result: > ",result)
+  console.log("result: > ", result)
 
   if (!response.ok) {
-      return {
-        success: false,
-        message: result.message || "Failed to react to blog",
-      }
+    return {
+      success: false,
+      message: result.message || "Failed to react to blog",
+    }
   }
 
-  return result;
+  return result
 }
 
 export async function getCategories(): Promise<Category[]> {
   const response = await fetch(`${API_URL}/category`, {
     credentials: "include",
     cache: "no-store",
-  });
+  })
 
-  const result = await response.json();
+  const result = await response.json()
 
   if (!response.ok) {
-    throw new Error(result.message || "Failed to fetch categories");
+    throw new Error(result.message || "Failed to fetch categories")
   }
 
-  return result.data;
+  return result.data
 }
-
 
 export async function getMyBlogs() {
   try {
@@ -144,7 +194,6 @@ export async function getMyBlogs() {
     }
 
     return result
-
   } catch (error) {
     console.error("Get My Blogs Error:", error)
 
@@ -156,10 +205,9 @@ export async function getMyBlogs() {
   }
 }
 
-
 export async function getMyBlogById(id: string) {
   try {
-        const response = await fetch(`${process.env.BACKEND_URL}/blog/id/${id}`, {
+    const response = await fetch(`${process.env.BACKEND_URL}/blog/id/${id}`, {
       method: "GET",
       headers: {
         "Content-Type": "application/json",
@@ -183,7 +231,6 @@ export async function getMyBlogById(id: string) {
   }
 }
 
-
 export async function updateBlog(
   id: string,
   payload: Partial<CreateBlogPayload>
@@ -191,18 +238,15 @@ export async function updateBlog(
   try {
     const cookieStore = await cookies()
 
-    const response = await fetch(
-      `${API_URL}/blog/update/${id}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: cookieStore.toString(),
-        },
-        body: JSON.stringify(payload),
-        cache: "no-store",
-      }
-    )
+    const response = await fetch(`${API_URL}/blog/update/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: cookieStore.toString(),
+      },
+      body: JSON.stringify(payload),
+      cache: "no-store",
+    })
 
     const result = await response.json()
 
@@ -223,7 +267,6 @@ export async function updateBlog(
     }
   }
 }
-
 
 export async function getAllBlogsForAdmin() {
   try {
@@ -248,7 +291,6 @@ export async function getAllBlogsForAdmin() {
     }
 
     return result
-
   } catch (error) {
     console.error("Get All Blogs Error:", error)
 
@@ -260,26 +302,19 @@ export async function getAllBlogsForAdmin() {
   }
 }
 
-
-export async function updateBlogStatus(
-  id: string,
-  status: BlogStatus
-) {
+export async function updateBlogStatus(id: string, status: BlogStatus) {
   try {
     const cookieStore = await cookies()
 
-    const response = await fetch(
-      `${API_URL}/blog/update-status/${id}`,
-      {
-        method: "PATCH",
-        headers: {
-          "Content-Type": "application/json",
-          Cookie: cookieStore.toString(),
-        },
-        body: JSON.stringify({ status }),
-        cache: "no-store",
-      }
-    )
+    const response = await fetch(`${API_URL}/blog/update-status/${id}`, {
+      method: "PATCH",
+      headers: {
+        "Content-Type": "application/json",
+        Cookie: cookieStore.toString(),
+      },
+      body: JSON.stringify({ status }),
+      cache: "no-store",
+    })
 
     const result = await response.json()
 
@@ -291,7 +326,6 @@ export async function updateBlogStatus(
     }
 
     return result
-
   } catch (error) {
     console.error("Update Blog Status Error:", error)
 
