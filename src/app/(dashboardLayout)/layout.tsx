@@ -14,7 +14,7 @@ export default async function DashboardLayout({
   // const user= await getCurrentUser()
   const user= await getMe()
 
-  console.log("Current User:", user)
+  // console.log("Current User:", user)
 
 // const user = {
 //     id: "1",

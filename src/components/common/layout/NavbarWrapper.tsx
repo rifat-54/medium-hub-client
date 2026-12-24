@@ -6,7 +6,7 @@ import { User } from "@/types/user";
 const NavbarWrapper = async () => {
   const user = await getMe();
 
-  console.log("login user: ",user)
+  // console.log("login user: ",user)
 
   return <Navbar user={user} />;
 };

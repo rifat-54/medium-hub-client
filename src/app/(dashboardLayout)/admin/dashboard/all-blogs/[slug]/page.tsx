@@ -19,13 +19,13 @@ export default async function BlogDetailsPage({
 
   const {callbackUrl}=await searchParams
 
-  console.log("callback url: ",callbackUrl)
+  // console.log("callback url: ",callbackUrl)
 
   const response = await getBlogBySlug(slug)
 
   const headersList=await headers()
  const pathName = headersList.get("x-pathname");
- console.log("pathName: > ", pathName)
+//  console.log("pathName: > ", pathName)
 //   if (!response?.data) {
 //     notFound()
 //   }

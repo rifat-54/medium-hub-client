@@ -7,14 +7,14 @@ import { cookies } from "next/headers"
 
 export const getCurrentUser = async ():Promise<AuthUser | null>  => {
   const accessToken =await cookieUtils.getCookie("access_token")
-  console.log("Access Token:", accessToken)
+  // console.log("Access Token:", accessToken)
   if (!accessToken) {
     console.log("No access token found.")
     return null
   }
 
   const user = await decodeToken(accessToken)
-  console.log("Decoded User:", user)
+  // console.log("Decoded User:", user)
 
   return user as AuthUser
 }

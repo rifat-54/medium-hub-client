@@ -42,10 +42,10 @@ export default function CreateBlogPage() {
         isFeatured: values.isFeatured,
       };
 
-      console.log("Payload for creating blog:", payload);
+      // console.log("Payload for creating blog:", payload);
 
       const response = await createBlog(payload);
-      console.log("Create blog response   >:", response);
+      // console.log("Create blog response   >:", response);
 
       if (!response.success) {
         toast.error(response.message || "Failed to create blog");

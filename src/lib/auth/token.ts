@@ -21,7 +21,7 @@ export function decodeToken(token: string): JwtPayload | null {
 
     const jsonPayload = JSON.parse(decoded) as JwtPayload;
 
-    console.log("Decoded Token Payload:", jsonPayload);
+    // console.log("Decoded Token Payload:", jsonPayload);
     return  jsonPayload;
   } catch {
     return null;

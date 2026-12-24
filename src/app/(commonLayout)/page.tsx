@@ -12,7 +12,7 @@ export default async function HomePage() {
   const response = await getHomeStats()
   const blog = await getFeaturedBlogs()
   const category = await getAllCategories()
-  console.log("freatre blog: ", category)
+  // console.log("freatre blog: ", category)
 
   return (
     <main className="min-h-screen bg-background">

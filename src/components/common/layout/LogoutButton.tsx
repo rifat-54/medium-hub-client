@@ -16,7 +16,7 @@ const LogoutButton = () => {
       const result = await logoutAction()
 
 
-console.log("success fully logout",result)
+// console.log("success fully logout",result)
 
       if (result.success) {
         // router.replace("/login")

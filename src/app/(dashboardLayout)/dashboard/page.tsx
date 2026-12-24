@@ -9,7 +9,7 @@ const DashboardPage = async () => {
 
   const stats = response.data;
 
-  console.log("status: ",response)
+  // console.log("status: ",response)
 
   return (
     <div className="space-y-8 p-6">

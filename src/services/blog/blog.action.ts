@@ -60,7 +60,7 @@ export async function getAllBlogs({
 
     const blogs: ApiResponse<PaginatedBlogs> = await response.json()
 
-    console.log("all blogs :> ", blogs)
+    // console.log("all blogs :> ", blogs)
 
     return {
       success: true,
@@ -144,7 +144,7 @@ export async function createBlog(data: CreateBlogPayload) {
 
   const result = await response.json()
 
-  console.log("result: > ", result)
+  // console.log("result: > ", result)
 
   if (!response.ok) {
     return {

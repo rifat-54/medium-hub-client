@@ -61,7 +61,7 @@ export default function UpdateBlogForm({
   const onSubmit = (values: UpdateBlogFormValues) => {
     startTransition(async () => {
       try {
-        console.log("Updated form values:", values)
+        // console.log("Updated form values:", values)
 
         const result = await updateBlog(blog.id, values)
 

@@ -26,7 +26,7 @@ export async function refreshAccessToken(
     if (!backendResponse.ok) {
       return false;
     }
-    console.log("response from backend", backendResponse);
+    // console.log("response from backend", backendResponse);
 
     // Forward updated cookies from backend to browser.
     const setCookieHeaders = backendResponse.headers.getSetCookie();

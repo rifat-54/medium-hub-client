@@ -48,7 +48,7 @@ async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
     password: formData.get("password") as string,
   };
 
-  console.log("login value: ",values)
+  // console.log("login value: ",values)
 
   // Zod validation
   const validation = loginSchema.safeParse(values);

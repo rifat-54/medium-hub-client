@@ -54,7 +54,7 @@ const Categories = () => {
 
     }, [search]);
 
-    console.log("all catgory: ",categories)
+    // console.log("all catgory: ",categories)
 
     return (
         <main className="min-h-screen bg-background">
