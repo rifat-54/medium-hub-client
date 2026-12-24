@@ -141,7 +141,7 @@ const Footer = () => {
               </li>
 
               <li>
-                <Link href="/blogs/create" className="transition hover:text-emerald-400">
+                <Link href="/dashboard/create-blog" className="transition hover:text-emerald-400">
                   Write an Article
                 </Link>
               </li>
@@ -187,7 +187,7 @@ const Footer = () => {
               </p>
 
               <Link
-                href="/register"
+                href="/dashboard/create-blog"
                 className="mt-4 inline-flex items-center gap-2 text-xs font-bold text-emerald-400 transition hover:text-emerald-300"
               >
                 Start writing

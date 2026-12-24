@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState } from "react";
 
 
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { toast } from "sonner";
 import {
   ArrowRight,
@@ -19,6 +19,12 @@ import { loginAction } from "@/services/auth/auth.action";
 import { loginSchema } from "@/lib/validations/auth.validation";
 
 export default function LoginForm() {
+
+  const searchParams = useSearchParams();
+
+const callbackUrl = searchParams.get("callbackURL");
+
+
   const [showPassword, setShowPassword] = useState(false);
 
   const router = useRouter();
@@ -70,8 +76,14 @@ async function handleLogin(e: React.FormEvent<HTMLFormElement>) {
 
     toast.success(result.message);
 
-    router.replace("/");
-    router.refresh();
+const redirectTo =
+    callbackUrl?.startsWith("/") && !callbackUrl.startsWith("//")
+        ? callbackUrl
+        : "/";
+
+router.replace(redirectTo);
+router.refresh();
+
   } catch {
     toast.error("Something went wrong. Please try again.");
   } finally {
