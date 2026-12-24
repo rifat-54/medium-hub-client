@@ -149,11 +149,11 @@ http://localhost:3000
 
 Medium Hub uses a separate backend API to handle authentication, blog management, categories, reactions, bookmarks, and other application operations.
 
-**Backend Repository:** Add your backend GitHub repository URL here.
+**Backend Repository:** https://github.com/rifat-54/Medium-Hub-Server
 
 ## 🌐 Live Demo
 
-**Live Website:** Add your deployed frontend URL here.
+**Live Website:** https://mediumhub.vercel.app
 
 ## 🎯 Project Goals
 
